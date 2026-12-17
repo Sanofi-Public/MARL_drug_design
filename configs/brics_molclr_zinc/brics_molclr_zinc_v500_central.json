@@ -1,0 +1,148 @@
+{
+    "algorithm": {
+        "split": 1,
+        "model": {
+            "actor": [
+                128,
+                128
+            ],
+            "critic": [
+                128,
+                128
+            ],
+            "recurrent": true,
+            "activation": "relu",
+            "ae": false,
+            "model_device": "cpu",
+            "n_agents": 3,
+            "standardise_rewards": false,
+            "gamma": 0.9,
+            "model_recurrent": true,
+            "lr": 1e-05,
+            "tau": 0.01,
+            "max_grad_norm": 0.25,
+            "entropy_coef": 0.1,
+            "value_loss_coef": 0.5,
+            "adam_eps": 0.001,
+            "log_interval": 50000,
+            "centralized_critic": true,
+            "centralized_critic_mode": "shared"
+        },
+        "evaluate": true,
+        "num_env_steps": 300000,
+        "n_steps": 10,
+        "eval_interval": 25000,
+        "episodes_per_eval": 5,
+        "load_dir": "models/t_9999/",
+        "to_pad": 2,
+        "pre_train": false,
+        "pre_train_path": "ia2c_models/combined_mpo_rdkit"
+    },
+    "env": {
+        "parallel_envs": 20,
+        "n_agents": 3,
+        "max_ep_length": 30,
+        "env_id": "molMARL/madfmpo_2025",
+        "hunger": 3,
+        "big_reward": 0.4,
+        "small_reward": 0.15,
+        "repeat_penalty": 0.15,
+        "novelty_reward": 0.3,
+        "multiplier": 2.5,
+        "credit_window": 3,
+        "shared_credit": 1,
+        "shared_credit_mode": "immediate",
+        "novelty_mode": "local",
+        "buffer_size": 60,
+        "sampling_type": "fifo",
+        "addition_strategy": "filtered",
+        "min_props_satisfied": 2,
+        "invalid_penalty_mult": 1.0,
+        "terminate_on_invalid": false,
+        "wrappers": [
+            "RecordStats"
+        ]
+    },
+    "representation": {
+        "type": "brics_molclr",
+        "use_legacy": false,
+        "brics": {
+            "vocab_size": 500,
+            "max_positions": 8,
+            "molclr_checkpoint": "models/frozen_encoders/molclr_gin.pth",
+            "molclr_device": "cpu",
+            "molclr_embed_dim": 300,
+            "exclude_self_swap": true
+        }
+    },
+    "gnn": {
+        "use_gnn": false,
+        "encoder_type": "shared_gnn"
+    },
+    "deepfmpo": {
+        "lead_file": "data/inputs/zinc/zinc250k.csv",
+        "train_file": "data/inputs/zinc/zinc100k_train.csv",
+        "eval_file": "data/inputs/zinc/zinc100k_eval.csv",
+        "output_path": "decodings/brics_molclr_zinc",
+        "brics_vocab_path": "data/vocabularies/brics/brics_vocab_500.csv",
+        "return_mode": true,
+        "more_output": false
+    },
+    "properties": {
+        "use_scorer": false,
+        "names": [
+            "molweight",
+            "tpsa",
+            "logp"
+        ],
+        "bounds": [
+            [
+                450,
+                550
+            ],
+            [
+                90,
+                120
+            ],
+            [
+                2,
+                4
+            ]
+        ],
+        "types": [
+            null,
+            null,
+            null
+        ],
+        "weights": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "minimize": [
+            false,
+            false,
+            false
+        ],
+        "args": [
+            null,
+            null,
+            null
+        ],
+        "scaling": [
+            null,
+            null,
+            null
+        ]
+    },
+    "data": {
+        "input_mols": "data/unique_inputs.npy",
+        "decoding_path": "decodings/decodings",
+        "sample_config": "configs/sample_scoring.json",
+        "filtering": false
+    },
+    "logger": "csv",
+    "logdir": "logging/",
+    "seed": 16,
+    "name": "brics_molclr_zinc_v500_central"
+}

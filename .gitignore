@@ -1,0 +1,114 @@
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments / editors
+.env
+/.scorer-models.local.json
+/LOCAL_SETUP.md
+/REVIEWER_CHANGE_SUMMARY.md
+/reviewer_assets/
+/tests/
+/tools/
+/data/filters/
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Local outputs
+outputs/
+History/
+/archive/
+wandb/
+*.log
+
+# Generated evaluation, training, and decoding outputs
+/eval_*/
+*_models/
+*_models_old/
+*_results/
+*_plots/
+/decodings/
+/output_data/
+/training_logs/
+
+# Model weights, checkpoints, and serialized arrays
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.onnx
+*.safetensors
+*.npy
+*.npz
+*.zip
+
+# Data tables and exported results
+*.csv
+*.tsv
+*.parquet
+
+# Public reference molecules
+!/analysis/chembl_drugs_11k.csv
+!/analysis/chembl_drugs_11k_clean.csv
+!/data/references/chembl_drugs_11k_clean.csv
+
+# Published shared and target-specific inputs
+!/data/inputs/shared/all_for_pretrain.csv
+!/data/inputs/shared/general_master_data_eval.csv
+!/data/inputs/shared/general_master_train.csv
+!/data/inputs/shared/master_data_all.csv
+!/data/inputs/shared/master_data_all_plus_approved.csv
+!/data/inputs/targets/fxa_leads.csv
+!/data/inputs/targets/solo_d4_train.csv
+!/data/inputs/targets/solo_d4_eval.csv
+!/data/inputs/targets/solo_fxa_train.csv
+!/data/inputs/targets/solo_fxa_eval.csv
+!/data/inputs/targets/solo_renin_train.csv
+!/data/inputs/targets/solo_renin_eval.csv
+
+# Published ZINC source and reproducible train/evaluation split
+!/data/inputs/zinc/zinc250k.csv
+!/data/inputs/zinc/zinc100k_train.csv
+!/data/inputs/zinc/zinc100k_eval.csv
+
+# Published target-derived BRICS vocabularies
+!/data/vocabularies/brics/brics_vocab_rdkit_shared_715.csv
+!/data/vocabularies/brics/brics_vocab_d4_1000.csv
+!/data/vocabularies/brics/brics_vocab_fxa_1000.csv
+!/data/vocabularies/brics/brics_vocab_renin_1000.csv
+
+# Reviewed phase results used as inputs to subsequent phases
+!/data/results/fxa_phases/phase1_results.csv
+!/data/results/fxa_phases/phase2_results.csv
+!/data/results/fxa_phases/phase3_results.csv
+
+# Generated images and plots
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.pdf
+*.eps
